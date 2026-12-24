@@ -34,6 +34,8 @@ functionsDirectory = ".netlify/functions"
 
 # Next.js build environment settings
 [build.environment]
-  # Tailwind v4 needs optional native deps (lightningcss).
-  # Also ensure build-time tooling in devDependencies is installed.
-  NPM_FLAGS = "--include=dev"
+  # Tailwind v4 / @tailwindcss/postcss needs `lightningcss` native optional binaries.
+  # Make sure Netlify does NOT omit optional deps, and does include dev deps needed for build tooling.
+  NPM_FLAGS = "--include=dev --include=optional"
+  npm_config_optional = "true"
+  npm_config_omit = ""
